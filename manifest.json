@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "Youtube Auto Pause & Play",
+    "version": "1.0.0",
+    "description": "Automatically pauses and resumes YouTube videos based on browser focus.",
+
+    "content_scripts": [
+        {
+            "matches": ["https://www.youtube.com/*"],
+            "js": ["content.js"]
+        }
+    ]
+}
