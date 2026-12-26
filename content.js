@@ -1,39 +1,130 @@
-console.log("Youtube Auto Play Pause Extension Loaded");
 
-const video = document.querySelector("video");
+console.log("YouTube Auto Pause & Play initialized!");
 
-// check if the video element exists on the page
-if(video){
-    console.log("Youtube video found !");
+// Track the current video element
+let video = null;
 
-    // Display the current playback state of the video
-    console.log("is video paused ?", video.paused);
+// Track whether our extension paused the video
+let pausedByExtension = false;
 
-    // to check tab visibility change and pause or play the video accordingly
-    document.addEventListener("visibilitychange", () => {
+// Track whether the video was playing before losing focus
+let wasPlaying = false;
 
-        if(document.visibilityState === "hidden"){
-            console.log("Youtube tab is hidden!");
-        }
-        else {
-            console.log("Youtube tab is visible!");
-        }
 
-    });
+// Find the current YouTube video element
+function findVideo() {
 
-    // to check window focus change and pause or play the video accordingly
-    window.addEventListener("blur", () => {
+    const currentVideo = document.querySelector("video");
 
-        console.log("browser lost focus.");
+    if (currentVideo && currentVideo !== video) { // checking if its a new video or old one
 
-    });
+        video = currentVideo;
 
-    window.addEventListener("focus", ()=>{
-    
-        console.log("Browser gained focus!");
-    
-    });
+        // Reset tracking for a newly loaded video
+        pausedByExtension = false;
+        wasPlaying = false;
 
-} else {
-    console.log("No Youtube video found !");
+        console.log("YouTube video element detected!");
+
+    }
 }
+
+
+// Check whether YouTube is currently visible and focused
+function checkBrowserState() {
+
+    if (!video || !video.isConnected) {
+        findVideo();
+    }
+
+    if (!video) return;
+
+    const shouldPause =
+        document.visibilityState === "hidden" ||
+        !document.hasFocus();
+
+
+    // YouTube is hidden or has lost focus
+    if (shouldPause) {
+
+        // Pause only if the video is currently playing
+        if (!video.paused) {
+
+            wasPlaying = true;
+            pausedByExtension = true;
+
+            video.pause();
+
+            console.log("Video paused by extension!");
+
+        }
+
+    }
+
+    // YouTube is visible and focused
+    else {
+
+        // Resume only if our extension paused it
+        if (pausedByExtension && wasPlaying) {
+
+            video.play()
+                .then(() => {
+
+                    console.log("Video resumed successfully!");
+
+                })
+                .catch((error) => {
+
+                    console.log("Could not resume video:", error);
+
+                })
+                .finally(() => {
+
+                    pausedByExtension = false;
+                    wasPlaying = false;
+
+                });
+
+        }
+
+    }
+
+}
+
+
+// Listen for tab visibility changes
+document.addEventListener("visibilitychange", checkBrowserState);
+
+
+// Listen for browser window focus changes
+window.addEventListener("blur", checkBrowserState);
+window.addEventListener("focus", checkBrowserState);
+
+
+// Detect when YouTube dynamically replaces its video element
+const observer = new MutationObserver(() => {
+
+    const currentVideo = document.querySelector("video");
+
+    if (currentVideo !== video) {
+
+        findVideo();
+
+    }
+
+});
+
+
+// Observe changes in the webpage
+observer.observe(document.documentElement, {
+
+    childList: true,
+    subtree: true
+
+});
+
+
+// Initial video detection
+findVideo();
+
+console.log("Auto Pause & Play is ready!");
