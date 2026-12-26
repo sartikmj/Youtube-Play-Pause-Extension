@@ -1,13 +1,15 @@
-{
-    "manifest_version": 3,
-    "name": "Youtube Auto Pause & Play",
-    "version": "1.0.0",
-    "description": "Automatically pauses and resumes YouTube videos based on browser focus.",
 
-    "content_scripts": [
-        {
-            "matches": ["https://www.youtube.com/*"],
-            "js": ["content.js"]
-        }
-    ]
+{
+  "manifest_version": 3,
+  "name": "YouTube Auto Pause & Play",
+  "version": "1.0.0",
+  "description": "Automatically pauses YouTube videos when you leave and resumes when you return.",
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
 }
