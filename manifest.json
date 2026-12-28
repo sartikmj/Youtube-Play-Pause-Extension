@@ -7,7 +7,15 @@
 
   "action": {
     "default_popup": "popup.html",
-    "default_title": "YouTube Auto Pause & Play"
+    "default_title": "YouTube Auto Pause & Play",
+    "default_icon": "icons/Nexus.png"
+  },
+
+  "icons": {
+    "16": "icons/Nexus.png",
+    "32": "icons/Nexus.png",
+    "48": "icons/Nexus.png",
+    "128": "icons/Nexus.png"
   },
 
   "permissions": [
