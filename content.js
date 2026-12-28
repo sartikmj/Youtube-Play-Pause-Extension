@@ -1,86 +1,108 @@
 
-console.log("YouTube Auto Pause & Play initialized!");
+console.log("NEXUS initialized!");
 
-// Track the current video element
+
+// ==========================================
+// 1. TRACKING VARIABLES
+// ==========================================
+
 let video = null;
 
-// Track whether our extension paused the video
 let pausedByExtension = false;
 
-// Track whether the video was playing before losing focus
 let wasPlaying = false;
 
+let isEnabled = true;
 
-// Find the current YouTube video element
+
+// ==========================================
+// 2. FIND CURRENT VIDEO
+// ==========================================
+
 function findVideo() {
 
     const currentVideo = document.querySelector("video");
 
-    if (currentVideo && currentVideo !== video) { // checking if its a new video or old one
+    if (currentVideo && currentVideo !== video) {
 
         video = currentVideo;
 
-        // Reset tracking for a newly loaded video
         pausedByExtension = false;
+
         wasPlaying = false;
 
-        console.log("YouTube video element detected!");
+        console.log("NEXUS detected a new video!");
 
     }
+
 }
 
 
-// Check whether YouTube is currently visible and focused
+// ==========================================
+// 3. CHECK BROWSER STATE
+// ==========================================
+
 function checkBrowserState() {
 
+    if (!isEnabled) return;
+
     if (!video || !video.isConnected) {
+
         findVideo();
+
     }
 
     if (!video) return;
+
 
     const shouldPause =
         document.visibilityState === "hidden" ||
         !document.hasFocus();
 
 
-    // YouTube is hidden or has lost focus
+    // Browser is hidden or unfocused
+
     if (shouldPause) {
 
-        // Pause only if the video is currently playing
         if (!video.paused) {
 
             wasPlaying = true;
+
             pausedByExtension = true;
 
             video.pause();
 
-            console.log("Video paused by extension!");
+            console.log("NEXUS paused the video!");
 
         }
 
     }
 
-    // YouTube is visible and focused
+
+    // Browser is visible and focused
+
     else {
 
-        // Resume only if our extension paused it
         if (pausedByExtension && wasPlaying) {
 
             video.play()
+
                 .then(() => {
 
-                    console.log("Video resumed successfully!");
+                    console.log("NEXUS resumed playback!");
 
                 })
+
                 .catch((error) => {
 
                     console.log("Could not resume video:", error);
 
                 })
+
                 .finally(() => {
 
                     pausedByExtension = false;
+
                     wasPlaying = false;
 
                 });
@@ -92,16 +114,30 @@ function checkBrowserState() {
 }
 
 
-// Listen for tab visibility changes
-document.addEventListener("visibilitychange", checkBrowserState);
+// ==========================================
+// 4. LISTEN FOR BROWSER EVENTS
+// ==========================================
+
+document.addEventListener(
+    "visibilitychange",
+    checkBrowserState
+);
+
+window.addEventListener(
+    "blur",
+    checkBrowserState
+);
+
+window.addEventListener(
+    "focus",
+    checkBrowserState
+);
 
 
-// Listen for browser window focus changes
-window.addEventListener("blur", checkBrowserState);
-window.addEventListener("focus", checkBrowserState);
+// ==========================================
+// 5. DETECT YOUTUBE VIDEO CHANGES
+// ==========================================
 
-
-// Detect when YouTube dynamically replaces its video element
 const observer = new MutationObserver(() => {
 
     const currentVideo = document.querySelector("video");
@@ -115,16 +151,96 @@ const observer = new MutationObserver(() => {
 });
 
 
-// Observe changes in the webpage
 observer.observe(document.documentElement, {
 
     childList: true,
+
     subtree: true
 
 });
 
 
-// Initial video detection
-findVideo();
+// ==========================================
+// 6. LISTEN FOR SETTING CHANGES
+// ==========================================
 
-console.log("Auto Pause & Play is ready!");
+chrome.storage.onChanged.addListener((changes, areaName) => {
+
+    if (areaName !== "local") return;
+
+    if (!changes.enabled) return;
+
+
+    isEnabled = changes.enabled.newValue;
+
+    console.log("NEXUS automation:", isEnabled);
+
+
+    // If disabled, restore playback if NEXUS
+    // had previously paused the video.
+
+    if (!isEnabled) {
+
+        if (pausedByExtension && wasPlaying && video) {
+
+            video.play().catch((error) => {
+
+                console.log("Could not resume video:", error);
+
+            });
+
+        }
+
+        pausedByExtension = false;
+
+        wasPlaying = false;
+
+    }
+
+    else {
+
+        checkBrowserState();
+
+    }
+
+});
+
+
+// ==========================================
+// 7. INITIALIZE SETTINGS
+// ==========================================
+
+async function initializeNexus() {
+
+    try {
+
+        const settings = await chrome.storage.local.get({
+            enabled: true
+        });
+
+        isEnabled = settings.enabled;
+
+        findVideo();
+
+        console.log("NEXUS automation status:", isEnabled);
+
+        if (isEnabled) {
+
+            checkBrowserState();
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("NEXUS initialization error:", error);
+
+    }
+
+}
+
+
+initializeNexus();
+
+console.log("NEXUS is ready!");
