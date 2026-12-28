@@ -1,9 +1,18 @@
 
 {
   "manifest_version": 3,
-  "name": "YouTube Auto Pause & Play",
-  "version": "1.0.0",
+  "name": "Nexus - Intelligent Playback Control",
+  "version": "1.1.0",
   "description": "Automatically pauses YouTube videos when you leave and resumes when you return.",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Auto Pause & Play"
+  },
+
+  "permissions": [
+    "storage"
+  ],
 
   "content_scripts": [
     {
