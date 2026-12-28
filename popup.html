@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YouTube Auto Pause & Play</title>
+
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+
+            <div class="logo">
+                NX
+            </div>
+
+            <div class="heading">
+                <h1>NEXUS</h1>
+                <p>Intelligent Playback Control</p>
+            </div>
+
+        </header>
+
+
+        <main>
+
+            <section class="control-card">
+
+                <div class="control-info">
+
+                    <h2>Auto Pause & Resume</h2>
+
+                    <p>
+                        Automatically manage video playback
+                        when you leave or return to YouTube.
+                    </p>
+
+                </div>
+
+                <label class="switch">
+
+                    <input type="checkbox" id="toggleSwitch">
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </section>
+
+
+            <section class="status-card">
+
+                <div class="status-indicator" id="statusIndicator"></div>
+
+                <div class="status-info">
+
+                    <h3 id="statusTitle">Checking status...</h3>
+
+                    <p id="statusDescription">
+                        Loading extension settings
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer>
+
+            <p>Nexus Automation Systems</p>
+
+            <span>Version 1.1.0</span>
+
+        </footer>
+
+    </div>
+
+    <script src="popup.js"></script>
+
+</body>
+
+</html>

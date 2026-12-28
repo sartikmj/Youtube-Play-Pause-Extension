@@ -1,0 +1,233 @@
+
+/* =================================
+   1. GLOBAL RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =================================
+   2. BODY
+================================= */
+
+body {
+    width: 350px;
+    min-height: 300px;
+
+    background-color: #11131B;
+    color: #F1F1F5;
+
+    font-family: "Segoe UI", sans-serif;
+}
+
+
+/* =================================
+   3. MAIN CONTAINER
+================================= */
+
+.container {
+    padding: 22px;
+}
+
+
+/* =================================
+   4. HEADER
+================================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.logo {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #6366F1, #8B5CF6);
+
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: 800;
+    color: white;
+}
+
+.heading h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.heading p {
+    font-size: 11px;
+    color: #9295A5;
+    margin-top: 4px;
+}
+
+
+/* =================================
+   5. CONTROL CARD
+================================= */
+
+.control-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 17px;
+
+    background-color: #1B1E2A;
+    border: 1px solid #2A2D3B;
+
+    border-radius: 13px;
+}
+
+.control-info {
+    flex: 1;
+}
+
+.control-info h2 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.control-info p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #9295A5;
+}
+
+
+/* =================================
+   6. TOGGLE SWITCH
+================================= */
+
+.switch {
+    position: relative;
+
+    display: inline-block;
+
+    width: 43px;
+    height: 24px;
+
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+
+    cursor: pointer;
+
+    background-color: #454858;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    left: 3px;
+    bottom: 3px;
+
+    background-color: white;
+
+    border-radius: 50%;
+
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background-color: #7770F8;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(19px);
+}
+
+.switch input:focus-visible + .slider {
+    outline: 2px solid #A5A0FF;
+    outline-offset: 3px;
+}
+
+
+/* =================================
+   7. STATUS CARD
+================================= */
+
+.status-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 15px;
+    padding: 15px;
+
+    background-color: #191C26;
+
+    border-radius: 12px;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+
+    background-color: #34D399;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px #34D399;
+}
+
+.status-info h3 {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.status-info p {
+    font-size: 10px;
+    color: #9295A5;
+}
+
+
+/* =================================
+   8. FOOTER
+================================= */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 23px;
+    padding-top: 14px;
+
+    border-top: 1px solid #2A2D3B;
+
+    font-size: 10px;
+    color: #777B8C;
+}
