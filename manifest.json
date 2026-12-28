@@ -3,7 +3,7 @@
   "manifest_version": 3,
   "name": "Nexus - Intelligent Playback Control",
   "version": "1.1.0",
-  "description": "Automatically pauses YouTube videos when you leave and resumes when you return.",
+  "description": "Intelligent YouTube playback automation.",
 
   "action": {
     "default_popup": "popup.html",
